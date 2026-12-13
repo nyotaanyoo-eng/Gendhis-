@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snow Pingu English Adventure — Bahasa Inggris Wajib (Class X.4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --snow-white: #FFFFFF;
+      --ice-tint: #F5FAFF;
+      --ice-border: #D8E8F8;
+      --pingu-black: #14171F;
+      --pingu-charcoal: #262B38;
+      --beak-orange: #FF7A00;
+      --beak-orange-dark: #E06500;
+      --sun-yellow: #FFD23F;
+      --sun-yellow-soft: #FFF8DB;
+      --scarf-red: #E63946;
+      --scarf-red-dark: #C12734;
+      --shadow-sm: 0 6px 16px rgba(20, 23, 31, 0.08);
+      --shadow-md: 0 12px 28px rgba(20, 23, 31, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--ice-tint);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 210, 63, 0.18) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(255, 122, 0, 0.14) 0%, transparent 30%),
+        radial-gradient(circle at 80% 75%, rgba(230, 57, 70, 0.1) 0%, transparent 32%);
+      color: var(--pingu-black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Snow Canvas Overlay */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Top Decorative Scarf Stripe */
+    .scarf-banner {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--scarf-red) 0px,
+        var(--scarf-red) 28px,
+        var(--sun-yellow) 28px,
+        var(--sun-yellow) 42px,
+        var(--beak-orange) 42px,
+        var(--beak-orange) 56px,
+        var(--snow-white) 56px,
+        var(--snow-white) 70px
+      );
+      position: relative;
+      z-index: 1001;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 3px solid var(--pingu-black);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--pingu-black);
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      background: var(--pingu-black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--beak-orange);
+      font-size: 22px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-wrap:hover .logo-badge {
+      transform: rotate(-12deg) scale(1.1);
+    }
+
+    .logo-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .logo-text span {
+      color: var(--scarf-red);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--pingu-black);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--sun-yellow);
+      border-color: var(--pingu-black);
+      transform: translateY(-2px);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-snow, .btn-download {
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 3px solid var(--pingu-black);
+      box-shadow: 0 3px 0 var(--pingu-black);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-snow {
+      background: var(--sun-yellow);
+      color: var(--pingu-black);
+    }
+
+    .btn-snow.off {
+      background: var(--snow-white);
+      color: var(--pingu-charcoal);
+    }
+
+    .btn-download {
+      background: var(--scarf-red);
+      color: var(--snow-white);
+    }
+
+    .btn-snow:active, .btn-download:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--pingu-black);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Section — Locked Side-by-Side */
+    .hero-card {
+      background: var(--snow-white);
+      border: 4px solid var(--pingu-black);
+      border-radius: 32px;
+      box-shadow: 0 10px 0 var(--pingu-black);
+      padding: 36px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: linear-gradient(90deg, var(--beak-orange), var(--sun-yellow), var(--scarf-red));
+    }
+
+    .hero-split-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-left {
+      min-width: 0;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pingu-black);
+      color: var(--sun-yellow);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.15;
+      color: var(--pingu-black);
+      margin-bottom: 14px;
+    }
+
+    .hero-title .highlight-orange {
+      color: var(--beak-orange);
+    }
+
+    .hero-title .highlight-red {
+      color: var(--scarf-red);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--pingu-charcoal);
+      margin-bottom: 22px;
+    }
+
+    /* Identity Box */
+    .identity-box {
+      background: var(--sun-yellow-soft);
+      border: 3px solid var(--pingu-black);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .id-item {
+      background: var(--snow-white);
+      border: 2px solid var(--pingu-black);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .id-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--scarf-red);
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .id-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--pingu-black);
+    }
+
+    /* Pingu Showcase Card */
+    .pingu-stage {
+      width: 100%;
+      background: linear-gradient(180deg, #E8F4FF 0%, #FFFFFF 100%);
+      border: 3px solid var(--pingu-black);
+      border-radius: 26px;
+      padding: 18px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 6px 0 var(--beak-orange);
+    }
+
+    .pingu-svg-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-block;
+    }
+
+    .pingu-svg-btn:hover {
+      transform: scale(1.06) rotate(2deg);
+    }
+
+    .noot-bubble {
+      display: inline-block;
+      background: var(--scarf-red);
+      color: var(--snow-white);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--pingu-black);
+      margin-top: 6px;
+    }
+
+    .custom-art-slot {
+      width: 100%;
+      background: var(--snow-white);
+      border: 2.5px dashed var(--pingu-black);
+      border-radius: 18px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .custom-art-slot img {
+      width: 100%;
+      max-height: 110px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 6px;
+      background: #F0F6FC;
+    }
+
+    .custom-art-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pingu-charcoal);
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--pingu-black);
+      color: var(--snow-white);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      border: 3px solid var(--beak-orange);
+    }
+
+    .section-badge.red-border {
+      border-color: var(--scarf-red);
+    }
+
+    .section-badge.yellow-border {
+      border-color: var(--sun-yellow);
+    }
+
+    /* Unabridged Syllabus Card & Table */
+    .card-panel {
+      background: var(--snow-white);
+      border: 3.5px solid var(--pingu-black);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 0 var(--pingu-black);
+      padding: 28px;
+      margin-bottom: 44px;
+    }
+
+    .welcome-strip {
+      background: var(--sun-yellow-soft);
+      border: 2.5px solid var(--pingu-black);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-strip h3 {
+      color: var(--beak-orange-dark);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .welcome-strip ul {
+      padding-left: 20px;
+    }
+
+    .welcome-strip li {
+      margin-bottom: 6px;
+      font-size: 0.97rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 3px solid var(--pingu-black);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--snow-white);
+      min-width: 720px;
+    }
+
+    th {
+      background: var(--pingu-black);
+      color: var(--sun-yellow);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 3px solid var(--pingu-black);
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--ice-border);
+      vertical-align: top;
+      font-size: 0.96rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #FAFCFF;
+    }
+
+    .unit-pill {
+      display: inline-block;
+      background: var(--beak-orange);
+      color: var(--snow-white);
+      font-family: 'Fredoka', sans-serif;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--pingu-black);
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .unit-pill.red {
+      background: var(--scarf-red);
+    }
+
+    .footer-competencies {
+      margin-top: 16px;
+      background: #FFF3F4;
+      border: 2.5px solid var(--scarf-red);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    /* Mindmap SVG Container */
+    .mindmap-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFFDF2 100%);
+      border: 3px solid var(--pingu-black);
+      border-radius: 20px;
+      padding: 18px;
+      margin: 22px 0;
+      text-align: center;
+    }
+
+    .mindmap-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      color: var(--pingu-black);
+      margin-bottom: 10px;
+    }
+
+    /* RPG Dialogue Slide Box */
+    .rpg-box {
+      background: var(--pingu-black);
+      color: var(--snow-white);
+      border: 4px solid var(--beak-orange);
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin: 22px 0;
+      box-shadow: 0 8px 0 var(--pingu-charcoal);
+    }
+
+    .rpg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.22);
+      padding-bottom: 10px;
+    }
+
+    .rpg-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sun-yellow);
+      color: var(--pingu-black);
+      font-family: 'Fredoka', sans-serif;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .rpg-counter {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--sun-yellow);
+      font-size: 0.95rem;
+    }
+
+    .rpg-content {
+      min-height: 112px;
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+
+    .rpg-content h4 {
+      color: var(--beak-orange);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .rpg-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 12px;
+    }
+
+    .rpg-btn {
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 12px;
+      border: 2.5px solid var(--snow-white);
+      background: var(--scarf-red);
+      color: var(--snow-white);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .rpg-btn:hover {
+      background: var(--beak-orange);
+      transform: translateY(-2px);
+    }
+
+    /* Grammar Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 16px;
+    }
+
+    .tab-btn {
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 3px solid var(--pingu-black);
+      background: var(--snow-white);
+      color: var(--pingu-black);
+      box-shadow: 0 4px 0 var(--pingu-black);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--beak-orange);
+      color: var(--snow-white);
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--pingu-black);
+    }
+
+    .tab-btn.red-theme.active {
+      background: var(--scarf-red);
+      color: var(--snow-white);
+    }
+
+    .tab-panel {
+      display: none;
+      background: #F9FCFF;
+      border: 3px solid var(--pingu-black);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadePop 0.3s ease;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .formula-card {
+      background: var(--snow-white);
+      border: 2.5px solid var(--pingu-black);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .formula-badge {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      border: 2px solid var(--pingu-black);
+    }
+
+    .badge-pos { background: var(--sun-yellow); color: var(--pingu-black); }
+    .badge-neg { background: var(--scarf-red); color: var(--snow-white); }
+    .badge-int { background: var(--beak-orange); color: var(--snow-white); }
+
+    .formula-code {
+      font-weight: 800;
+      color: var(--pingu-black);
+      background: var(--ice-tint);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .example-list {
+      padding-left: 18px;
+      font-size: 0.93rem;
+    }
+
+    .example-list li {
+      margin-bottom: 5px;
+    }
+
+    .time-markers {
+      background: var(--sun-yellow-soft);
+      border: 2px solid var(--pingu-black);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+
+    /* Magic Flip Cards Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 210px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border: 3px solid var(--pingu-black);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 0 var(--pingu-black);
+    }
+
+    .flip-front {
+      background: linear-gradient(160deg, var(--snow-white) 0%, var(--sun-yellow-soft) 100%);
+      color: var(--pingu-black);
+    }
+
+    .flip-front.unit2-front {
+      background: linear-gradient(160deg, var(--snow-white) 0%, #FFEFEF 100%);
+    }
+
+    .card-cat {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--pingu-black);
+      color: var(--sun-yellow);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .flip-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: var(--pingu-black);
+      margin-bottom: 8px;
+    }
+
+    .flip-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--beak-orange-dark);
+    }
+
+    .flip-back {
+      background: var(--pingu-black);
+      color: var(--snow-white);
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .flip-meaning {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--sun-yellow);
+    }
+
+    .flip-example {
+      font-size: 0.85rem;
+      color: var(--snow-white);
+      font-style: italic;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 8px;
+    }
+
+    /* Interactive Quiz */
+    .quiz-item {
+      background: #FAFCFF;
+      border: 2.5px solid var(--pingu-black);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      color: var(--pingu-black);
+    }
+
+    .quiz-unit-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-family: 'Fredoka', sans-serif;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--beak-orange);
+      color: var(--snow-white);
+      margin-right: 8px;
+    }
+
+    .quiz-unit-tag.u2 {
+      background: var(--scarf-red);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--snow-white);
+      border: 2px solid var(--pingu-black);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: background 0.15s ease;
+    }
+
+    .quiz-option:hover {
+      background: var(--sun-yellow-soft);
+    }
+
+    .quiz-option.correct {
+      background: #D9FBE5;
+      border-color: #15803D;
+      color: #14532D;
+    }
+
+    .quiz-option.wrong {
+      background: #FFE2E5;
+      border-color: var(--scarf-red);
+      color: #7F1D1D;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .btn-submit-quiz {
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 3px solid var(--pingu-black);
+      background: var(--beak-orange);
+      color: var(--snow-white);
+      box-shadow: 0 5px 0 var(--pingu-black);
+    }
+
+    .btn-reset-quiz {
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 3px solid var(--pingu-black);
+      background: var(--snow-white);
+      color: var(--pingu-black);
+      box-shadow: 0 5px 0 var(--pingu-black);
+    }
+
+    .score-banner {
+      display: none;
+      margin-top: 18px;
+      background: var(--pingu-black);
+      color: var(--sun-yellow);
+      border: 3px solid var(--beak-orange);
+      border-radius: 18px;
+      padding: 18px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+    }
+
+    /* Toast Notification */
+    #noot-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--pingu-black);
+      color: var(--sun-yellow);
+      border: 3px solid var(--beak-orange);
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow-md);
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    #noot-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--pingu-black);
+      color: var(--snow-white);
+      border-top: 5px solid var(--beak-orange);
+      font-size: 0.95rem;
+    }
+
+    footer span {
+      color: var(--sun-yellow);
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    @media (max-width: 820px) {
+      .hero-split-grid {
+        grid-template-columns: 1fr;
+      }
+      .identity-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <div class="scarf-banner"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo-wrap">
+        <div class="logo-badge">🐧</div>
+        <div class="logo-text">Snow <span>Pingu</span> English</div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#syllabus">Contents</a>
+        <a href="#unit1">Unit 1: Big Decisions</a>
+        <a href="#unit2">Unit 2: A Hard Life</a>
+        <a href="#quiz">Practice Quiz</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="snow-toggle" class="btn-snow" type="button" onclick="toggleSnow()">❄️ Snow: ON</button>
+        <button class="btn-download" type="button" onclick="downloadHTML()">⬇️ Download index.html</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME / HERO SECTION -->
+    <section id="home" class="hero-card reveal">
+      <div class="hero-split-grid">
+        <div class="hero-left">
+          <div class="pill-tag">❄️ Interactive Classroom Presentation</div>
+          <h1 class="hero-title">
+            Snow <span class="highlight-orange">Pingu</span>’s <span class="highlight-red">English</span> Expedition
+          </h1>
+          <p class="hero-subtitle">
+            Explore <strong>Unit 1: Big Decisions</strong> and <strong>Unit 2: A Hard Life</strong> through interactive RPG story dialogues, visual mindmaps, complete tense formulas, 30 magic vocabulary flip-cards, and an instant-scoring quiz.
+          </p>
+
+          <div class="identity-box">
+            <div class="id-item">
+              <div class="id-label">Subject</div>
+              <div class="id-value">Bahasa Inggris Wajib</div>
+            </div>
+            <div class="id-item">
+              <div class="id-label">Class</div>
+              <div class="id-value">Class X.4</div>
+            </div>
+            <div class="id-item">
+              <div class="id-label">Student</div>
+              <div class="id-value">Gendhis Kanaya Prameswari</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="pingu-stage">
+            <button class="pingu-svg-btn" type="button" onclick="triggerNoot()" title="Click Pingu for a Noot Noot!">
+              <!-- Custom Decorative Snow Pingu Character SVG -->
+              <svg width="175" height="175" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute Snow Pingu Character wearing a red winter scarf">
+                <!-- Snow Mound -->
+                <ellipse cx="110" cy="198" rx="88" ry="16" fill="#D8E8F8"/>
+                <!-- Feet -->
+                <ellipse cx="82" cy="188" rx="22" ry="10" fill="#FF7A00" stroke="#14171F" stroke-width="3"/>
+                <ellipse cx="138" cy="188" rx="22" ry="10" fill="#FF7A00" stroke="#14171F" stroke-width="3"/>
+                <!-- Flippers -->
+                <ellipse cx="46" cy="128" rx="16" ry="38" transform="rotate(22 46 128)" fill="#14171F"/>
+                <ellipse cx="174" cy="128" rx="16" ry="38" transform="rotate(-22 174 128)" fill="#14171F"/>
+                <!-- Body -->
+                <ellipse cx="110" cy="130" rx="58" ry="62" fill="#14171F"/>
+                <!-- White Belly -->
+                <ellipse cx="110" cy="136" rx="40" ry="46" fill="#FFFFFF"/>
+                <!-- Head -->
+                <circle cx="110" cy="68" r="44" fill="#14171F"/>
+                <!-- Eyes -->
+                <circle cx="94" cy="58" r="9" fill="#FFFFFF"/>
+                <circle cx="126" cy="58" r="9" fill="#FFFFFF"/>
+                <circle cx="96" cy="58" r="4.5" fill="#14171F"/>
+                <circle cx="124" cy="58" r="4.5" fill="#14171F"/>
+                <circle cx="97" cy="56" r="1.8" fill="#FFFFFF"/>
+                <circle cx="125" cy="56" r="1.8" fill="#FFFFFF"/>
+                <!-- Cheeks -->
+                <ellipse cx="80" cy="72" rx="7" ry="4.5" fill="#FFD23F" opacity="0.85"/>
+                <ellipse cx="140" cy="72" rx="7" ry="4.5" fill="#FFD23F" opacity="0.85"/>
+                <!-- Orange Beak -->
+                <ellipse cx="110" cy="74" rx="16" ry="10" fill="#FF7A00" stroke="#14171F" stroke-width="2.5"/>
+                <ellipse cx="110" cy="78" rx="12" ry="6" fill="#E63946" stroke="#14171F" stroke-width="2"/>
+                <!-- Red & Yellow Winter Scarf -->
+                <rect x="66" y="96" width="88" height="16" rx="8" fill="#E63946" stroke="#14171F" stroke-width="2.5"/>
+                <rect x="86" y="96" width="12" height="16" fill="#FFD23F"/>
+                <rect x="122" y="96" width="12" height="16" fill="#FFD23F"/>
+                <path d="M132 108 L152 146 L134 152 L120 112 Z" fill="#E63946" stroke="#14171F" stroke-width="2.5"/>
+              </svg>
+            </button>
+            <div>
+              <span class="noot-bubble">🔊 Click Pingu: "NOOT NOOT!"</span>
+            </div>
+          </div>
+
+          <!-- Custom Image Slot with Descriptive Alt Text -->
+          <div class="custom-art-slot">
+            <img
+              src="https://images.unsplash.com/photo-1551415923-a2297c7fda79?auto=format&fit=crop&w=600&q=80"
+              alt="Custom Snow Pingu Artwork Slot — Replace this image URL with your own Pingu character in snow illustration"
+            />
+            <div class="custom-art-caption">🖼️ Custom Snow Pingu Illustration Slot</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNABRIDGED TEXTBOOK CONTENTS TABLE -->
+    <section id="syllabus" class="card-panel reveal">
+      <div class="section-header">
+        <div class="section-badge yellow-border">📘 Textbook Contents (Unabridged)</div>
+      </div>
+
+      <div class="welcome-strip">
+        <h3>Welcome (p. 4)</h3>
+        <ul>
+          <li><strong>A:</strong> <em>let</em> and <em>allow</em>; Music; Verbs of perception; The big screen; Present perfect tenses; TV programmes</li>
+          <li><strong>B:</strong> Our endangered planet; Question tags; <em>So do I / Neither do I</em>; Accepting and refusing invitations; Party time; Indefinite pronouns; Arranging a party</li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Functions &amp; Speaking</th>
+              <th>Grammar</th>
+              <th>Vocabulary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="unit-pill">Unit 1 · p. 12</span><br />
+                <strong>Big decisions</strong>
+              </td>
+              <td>
+                • Talking about the future<br />
+                • Complaining<br />
+                • Developing Speaking: Talking about worrying<br />
+                • Role play: Complaining to a relative
+              </td>
+              <td>
+                • Present tenses (review)<br />
+                • Future tenses (review)
+              </td>
+              <td>
+                • Making changes<br />
+                • Life plans<br />
+                • <strong>WordWise:</strong> Phrases with <em>up</em>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="unit-pill red">Unit 2 · p. 20</span><br />
+                <strong>A hard life</strong>
+              </td>
+              <td>
+                • Talking about the past
+              </td>
+              <td>
+                • Narrative tenses (review)<br />
+                • <em>would</em> and <em>used to</em>
+              </td>
+              <td>
+                • Descriptive verbs<br />
+                • Time periods
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-competencies">
+        🌟 <strong>Life Competencies:</strong> Managing stress &nbsp;|&nbsp; 🌍 <strong>Culture:</strong> Creative climate solutions &nbsp;|&nbsp; 🔄 <strong>Review</strong>
+      </div>
+    </section>
+
+    <!-- UNIT 1 SECTION -->
+    <section id="unit1" class="card-panel reveal">
+      <div class="section-header">
+        <div class="section-badge">🐧 Unit 1: Big Decisions (p. 12)</div>
+      </div>
+
+      <p>
+        <strong>Topic &amp; Theme Overview:</strong> Unit 1 focuses on personal resolutions, major life transitions, and everyday communication skills. Students explore how to express future plans, intentions, and schedules while practicing polite yet clear ways to complain, express worries, and resolve misunderstandings with relatives.
+      </p>
+
+      <!-- Visual Mindmap SVG for Unit 1 -->
+      <div class="mindmap-box">
+        <div class="mindmap-title">🗺️ Unit 1 Visual Mindmap — Big Decisions</div>
+        <svg width="100%" height="210" viewBox="0 0 820 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unit 1 Mindmap connecting Big Decisions to Functions and Speaking, Grammar, and Vocabulary">
+          <!-- Connectors -->
+          <line x1="410" y1="105" x2="150" y2="48" stroke="#14171F" stroke-width="3.5"/>
+          <line x1="410" y1="105" x2="150" y2="162" stroke="#14171F" stroke-width="3.5"/>
+          <line x1="410" y1="105" x2="670" y2="48" stroke="#14171F" stroke-width="3.5"/>
+          <line x1="410" y1="105" x2="670" y2="162" stroke="#14171F" stroke-width="3.5"/>
+          <!-- Center Node -->
+          <rect x="315" y="75" width="190" height="60" rx="30" fill="#FF7A00" stroke="#14171F" stroke-width="3.5"/>
+          <text x="410" y="102" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="16" font-weight="700">UNIT 1</text>
+          <text x="410" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="14">Big Decisions</text>
+          <!-- Top Left -->
+          <rect x="20" y="18" width="250" height="58" rx="16" fill="#FFD23F" stroke="#14171F" stroke-width="3"/>
+          <text x="145" y="42" text-anchor="middle" fill="#14171F" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">Functions &amp; Speaking</text>
+          <text x="145" y="61" text-anchor="middle" fill="#14171F" font-family="Nunito, sans-serif" font-size="11.5" font-weight="700">Future · Complaining · Worrying</text>
+          <!-- Bottom Left -->
+          <rect x="20" y="132" width="250" height="58" rx="16" fill="#FFFFFF" stroke="#14171F" stroke-width="3"/>
+          <text x="145" y="156" text-anchor="middle" fill="#E63946" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">Grammar Review</text>
+          <text x="145" y="175" text-anchor="middle" fill="#14171F" font-family="Nunito, sans-serif" font-size="11.5" font-weight="700">Present Tenses &amp; Future Tenses</text>
+          <!-- Top Right -->
+          <rect x="550" y="18" width="250" height="58" rx="16" fill="#E63946" stroke="#14171F" stroke-width="3"/>
+          <text x="675" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">Core Vocabulary</text>
+          <text x="675" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Nunito, sans-serif" font-size="11.5" font-weight="700">Making changes · Life plans</text>
+          <!-- Bottom Right -->
+          <rect x="550" y="132" width="250" height="58" rx="16" fill="#14171F" stroke="#FF7A00" stroke-width="3"/>
+          <text x="675" y="156" text-anchor="middle" fill="#FFD23F" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">WordWise &amp; Role Play</text>
+          <text x="675" y="175" text-anchor="middle" fill="#FFFFFF" font-family="Nunito, sans-serif" font-size="11.5" font-weight="700">Phrases with "up" · Relative Talk</text>
+        </svg>
+      </div>
+
+      <!-- RPG Dialogue Slides for Unit 1 Functions & Speaking -->
+      <div class="rpg-box">
+        <div class="rpg-top">
+          <div class="rpg-speaker">🎮 Pingu Quest Dialogue — Unit 1 Functions &amp; Speaking</div>
+          <div class="rpg-counter" id="u1-slide-counter">Slide 1 of 4</div>
+        </div>
+        <div class="rpg-content" id="u1-slide-content"></div>
+        <div class="rpg-controls">
+          <button class="rpg-btn" type="button" onclick="changeSlide('u1', -1)">⬅️ Previous</button>
+          <button class="rpg-btn" type="button" onclick="changeSlide('u1', 1)">Next ➡️</button>
+        </div>
+      </div>
+
+      <!-- Unit 1 Grammar Tabs -->
+      <h3>⚡ Unit 1 Grammar Focus</h3>
+      <div class="tab-bar">
+        <button class="tab-btn active" type="button" onclick="openTab(event, 'u1-g1')">1. Present Simple &amp; Present Continuous (Review)</button>
+        <button class="tab-btn" type="button" onclick="openTab(event, 'u1-g2')">2. Future Tenses: will, going to &amp; Present Continuous</button>
+      </div>
+
+      <div id="u1-g1" class="tab-panel active">
+        <p>
+          <strong>Usage Rules:</strong> Use <strong>Present Simple</strong> for permanent facts, daily habits, and fixed timetables (buses, flights, school schedules). Use <strong>Present Continuous</strong> for actions happening right now, temporary situations, and confirmed personal arrangements in the near future.
+        </p>
+        <div class="time-markers">
+          <strong>⏰ Time Markers:</strong> <em>always, usually, often, every day, on Mondays</em> (Present Simple) &nbsp;|&nbsp; <em>now, right now, at the moment, today, this week, tonight</em> (Present Continuous)
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <span class="formula-badge badge-pos">+ Affirmative</span>
+            <div class="formula-code">S + V1(s/es) &nbsp;|&nbsp; S + am/is/are + V-ing</div>
+            <ul class="example-list">
+              <li>1. Pingu <strong>practices</strong> ice skating every morning before school.</li>
+              <li>2. Our flight to the Arctic research camp <strong>leaves</strong> at 7:30 AM tomorrow.</li>
+              <li>3. Gendhis <strong>is preparing</strong> her English presentation right now.</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <span class="formula-badge badge-neg">− Negative</span>
+            <div class="formula-code">S + do/does not + V1 &nbsp;|&nbsp; S + am/is/are not + V-ing</div>
+            <ul class="example-list">
+              <li>1. Pinga <strong>does not like</strong> waking up late on snowy Mondays.</li>
+              <li>2. We <strong>do not watch</strong> television during exam week.</li>
+              <li>3. They <strong>are not staying</strong> at the igloo lodge this weekend.</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <span class="formula-badge badge-int">? Interrogative</span>
+            <div class="formula-code">Do/Does + S + V1? &nbsp;|&nbsp; Am/Is/Are + S + V-ing?</div>
+            <ul class="example-list">
+              <li>1. <strong>Does</strong> the winter express train <strong>arrive</strong> at noon?</li>
+              <li>2. <strong>Do</strong> you <strong>make</strong> a study timetable every semester?</li>
+              <li>3. <strong>Are</strong> you <strong>meeting</strong> your cousin at the library tonight?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="u1-g2" class="tab-panel">
+        <p>
+          <strong>Usage Rules:</strong> Use <strong>be going to + V1</strong> for prior plans, intentions, and predictions based on visible evidence. Use <strong>will + V1</strong> for instant decisions made at the moment of speaking, promises, offers, and general opinions/predictions about the future.
+        </p>
+        <div class="time-markers">
+          <strong>⏰ Time Markers:</strong> <em>tomorrow, next week/month/year, soon, in 2030, I think, probably, I promise</em>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <span class="formula-badge badge-pos">+ Affirmative</span>
+            <div class="formula-code">S + am/is/are + going to + V1 &nbsp;|&nbsp; S + will + V1</div>
+            <ul class="example-list">
+              <li>1. I <strong>am going to take up</strong> photography during the school break.</li>
+              <li>2. Look at those dark snow clouds—it <strong>is going to snow</strong> heavily soon!</li>
+              <li>3. Don’t worry about the heavy box; I <strong>will help</strong> you carry it.</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <span class="formula-badge badge-neg">− Negative</span>
+            <div class="formula-code">S + am/is/are not + going to + V1 &nbsp;|&nbsp; S + will not (won't) + V1</div>
+            <ul class="example-list">
+              <li>1. Robby <strong>is not going to give up</strong> on his science project.</li>
+              <li>2. We <strong>are not going to spend</strong> too much time on social media this term.</li>
+              <li>3. I promise I <strong>won't forget</strong> to call you after the audition.</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <span class="formula-badge badge-int">? Interrogative</span>
+            <div class="formula-code">Am/Is/Are + S + going to + V1? &nbsp;|&nbsp; Will + S + V1?</div>
+            <ul class="example-list">
+              <li>1. <strong>Are</strong> you <strong>going to apply</strong> for an international scholarship next year?</li>
+              <li>2. <strong>Is</strong> she <strong>going to start</strong> her own baking business after graduation?</li>
+              <li>3. <strong>Will</strong> humans <strong>live</strong> in eco-friendly polar cities in the future?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit 1 Vocabulary Flip Cards -->
+      <h3 style="margin-top: 26px;">🃏 Unit 1 Key Vocabulary — Magic Flip Cards (Click any card to flip!)</h3>
+      <div class="vocab-grid" id="u1-vocab-grid"></div>
+    </section>
+
+    <!-- UNIT 2 SECTION -->
+    <section id="unit2" class="card-panel reveal">
+      <div class="section-header">
+        <div class="section-badge red-border">🧣 Unit 2: A Hard Life (p. 20)</div>
+      </div>
+
+      <p>
+        <strong>Topic &amp; Theme Overview:</strong> Unit 2 explores historical hardships, survival stories, and life in past eras. Students learn to sequence dramatic past events using narrative tenses, contrast past habits and states with <em>used to</em> and <em>would</em>, and enrich storytelling with vivid descriptive verbs and time period expressions.
+      </p>
+
+      <!-- Visual Mindmap SVG for Unit 2 -->
+      <div class="mindmap-box">
+        <div class="mindmap-title">🗺️ Unit 2 Visual Mindmap — A Hard Life</div>
+        <svg width="100%" height="210" viewBox="0 0 820 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unit 2 Mindmap connecting A Hard Life to Talking about the past, Narrative tenses, would and used to, and Vocabulary">
+          <line x1="410" y1="105" x2="150" y2="48" stroke="#14171F" stroke-width="3.5"/>
+          <line x1="410" y1="105" x2="150" y2="162" stroke="#14171F" stroke-width="3.5"/>
+          <line x1="410" y1="105" x2="670" y2="48" stroke="#14171F" stroke-width="3.5"/>
+          <line x1="410" y1="105" x2="670" y2="162" stroke="#14171F" stroke-width="3.5"/>
+          <!-- Center Node -->
+          <rect x="315" y="75" width="190" height="60" rx="30" fill="#E63946" stroke="#14171F" stroke-width="3.5"/>
+          <text x="410" y="102" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="16" font-weight="700">UNIT 2</text>
+          <text x="410" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="14">A Hard Life</text>
+          <!-- Top Left -->
+          <rect x="20" y="18" width="250" height="58" rx="16" fill="#FFD23F" stroke="#14171F" stroke-width="3"/>
+          <text x="145" y="42" text-anchor="middle" fill="#14171F" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">Functions &amp; Speaking</text>
+          <text x="145" y="61" text-anchor="middle" fill="#14171F" font-family="Nunito, sans-serif" font-size="11.5" font-weight="700">Talking about the past &amp; storytelling</text>
+          <!-- Bottom Left -->
+          <rect x="20" y="132" width="250" height="58" rx="16" fill="#FFFFFF" stroke="#14171F" stroke-width="3"/>
+          <text x="145" y="156" text-anchor="middle" fill="#FF7A00" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">Narrative Tenses (Review)</text>
+          <text x="145" y="175" text-anchor="middle" fill="#14171F" font-family="Nunito, sans-serif" font-size="11.5" font-weight="700">Past Simple · Continuous · Perfect</text>
+          <!-- Top Right -->
+          <rect x="550" y="18" width="250" height="58" rx="16" fill="#FF7A00" stroke="#14171F" stroke-width="3"/>
+          <text x="675" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">Past Habits &amp; States</text>
+          <text x="675" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Nunito, sans-serif" font-size="11.5" font-weight="700">would &amp; used to + base verb</text>
+          <!-- Bottom Right -->
+          <rect x="550" y="132" width="250" height="58" rx="16" fill="#14171F" stroke="#FFD23F" stroke-width="3"/>
+          <text x="675" y="156" text-anchor="middle" fill="#FFD23F" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">Vocabulary Focus</text>
+          <text x="675" y="175" text-anchor="middle" fill="#FFFFFF" font-family="Nunito, sans-serif" font-size="11.5" font-weight="700">Descriptive verbs · Time periods</text>
+        </svg>
+      </div>
+
+      <!-- RPG Dialogue Slides for Unit 2 Functions & Speaking -->
+      <div class="rpg-box" style="border-color: var(--scarf-red);">
+        <div class="rpg-top">
+          <div class="rpg-speaker">📜 Pingu Time-Travel Log — Unit 2 Functions &amp; Speaking</div>
+          <div class="rpg-counter" id="u2-slide-counter">Slide 1 of 3</div>
+        </div>
+        <div class="rpg-content" id="u2-slide-content"></div>
+        <div class="rpg-controls">
+          <button class="rpg-btn" type="button" onclick="changeSlide('u2', -1)">⬅️ Previous</button>
+          <button class="rpg-btn" type="button" onclick="changeSlide('u2', 1)">Next ➡️</button>
+        </div>
+      </div>
+
+      <!-- Unit 2 Grammar Tabs -->
+      <h3>⚡ Unit 2 Grammar Focus</h3>
+      <div class="tab-bar">
+        <button class="tab-btn red-theme active" type="button" onclick="openTab(event, 'u2-g1')">1. Narrative Tenses (Past Simple, Past Continuous &amp; Past Perfect)</button>
+        <button class="tab-btn red-theme" type="button" onclick="openTab(event, 'u2-g2')">2. Past Habits &amp; States: used to &amp; would</button>
+      </div>
+
+      <div id="u2-g1" class="tab-panel active">
+        <p>
+          <strong>Usage Rules:</strong> Use <strong>Past Simple</strong> for completed main events in sequence. Use <strong>Past Continuous</strong> for background scenes or longer actions interrupted by a Past Simple event. Use <strong>Past Perfect</strong> (<em>had + V3</em>) for an earlier action that happened before another past event.
+        </p>
+        <div class="time-markers">
+          <strong>⏰ Time Markers:</strong> <em>yesterday, last century, in 1890, when, while, as, before, after, by the time, already</em>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <span class="formula-badge badge-pos">+ Affirmative</span>
+            <div class="formula-code">S + V2 &nbsp;|&nbsp; S + was/were + V-ing &nbsp;|&nbsp; S + had + V3</div>
+            <ul class="example-list">
+              <li>1. Early explorers <strong>endured</strong> freezing blizzards across the ice shelf.</li>
+              <li>2. While the villagers <strong>were repairing</strong> the wooden bridge, a storm hit.</li>
+              <li>3. By the time rescue sleds arrived, the travelers <strong>had built</strong> a snow shelter.</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <span class="formula-badge badge-neg">− Negative</span>
+            <div class="formula-code">S + did not + V1 &nbsp;|&nbsp; S + was/were not + V-ing &nbsp;|&nbsp; S + had not + V3</div>
+            <ul class="example-list">
+              <li>1. Factory workers in the 19th century <strong>did not have</strong> modern safety gear.</li>
+              <li>2. Pingu <strong>was not sleeping</strong> when the midnight aurora appeared.</li>
+              <li>3. They <strong>had not seen</strong> electricity before moving to the capital city.</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <span class="formula-badge badge-int">? Interrogative</span>
+            <div class="formula-code">Did + S + V1? &nbsp;|&nbsp; Was/Were + S + V-ing? &nbsp;|&nbsp; Had + S + V3?</div>
+            <ul class="example-list">
+              <li>1. <strong>Did</strong> families <strong>gather</strong> around coal fireplaces during winter nights?</li>
+              <li>2. <strong>Were</strong> the sailors <strong>navigating</strong> through thick fog when the ship stopped?</li>
+              <li>3. <strong>Had</strong> the expedition team <strong>packed</strong> enough supplies before the blizzard?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="u2-g2" class="tab-panel">
+        <p>
+          <strong>Usage Rules:</strong> Use <strong>used to + V1</strong> for repeated past actions AND past states/situations (e.g., <em>live, be, have, know</em>) that are no longer true today. Use <strong>would + V1</strong> ONLY for repeated past actions/routines in storytelling—never for stative verbs!
+        </p>
+        <div class="time-markers">
+          <strong>⏰ Time Markers:</strong> <em>when I was a child, in the old days, decades ago, in the Victorian era, back then</em>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <span class="formula-badge badge-pos">+ Affirmative</span>
+            <div class="formula-code">S + used to + V1 &nbsp;|&nbsp; S + would + V1 (action verbs only)</div>
+            <ul class="example-list">
+              <li>1. People <strong>used to send</strong> handwritten letters by steamship. (action)</li>
+              <li>2. There <strong>used to be</strong> an old lighthouse on that icy cliff. (state)</li>
+              <li>3. Every evening, Grandfather <strong>would tell</strong> stories beside the fire. (repeated action)</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <span class="formula-badge badge-neg">− Negative</span>
+            <div class="formula-code">S + did not use to + V1 &nbsp;|&nbsp; S + would not (wouldn't) + V1</div>
+            <ul class="example-list">
+              <li>1. Children <strong>did not use to have</strong> smartphones or video games in the 1920s.</li>
+              <li>2. Most households <strong>did not use to own</strong> refrigerators a century ago.</li>
+              <li>3. Even in freezing weather, the brave postman <strong>wouldn't miss</strong> a delivery.</li>
+            </ul>
+          </div>
+          <div class="formula-card">
+            <span class="formula-badge badge-int">? Interrogative</span>
+            <div class="formula-code">Did + S + use to + V1? &nbsp;|&nbsp; Would + S + V1?</div>
+            <ul class="example-list">
+              <li>1. <strong>Did</strong> students <strong>use to write</strong> with ink pens on wooden desks?</li>
+              <li>2. Where <strong>did</strong> your grandparents <strong>use to live</strong> when they were young?</li>
+              <li>3. <strong>Would</strong> neighbors <strong>help</strong> each other harvest crops every autumn?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit 2 Vocabulary Flip Cards -->
+      <h3 style="margin-top: 26px;">🃏 Unit 2 Key Vocabulary — Magic Flip Cards (Click any card to flip!)</h3>
+      <div class="vocab-grid" id="u2-vocab-grid"></div>
+    </section>
+
+    <!-- INTERACTIVE PRACTICE QUIZ -->
+    <section id="quiz" class="card-panel reveal">
+      <div class="section-header">
+        <div class="section-badge yellow-border">🏆 Interactive Practice Quiz (10 Questions)</div>
+      </div>
+      <p style="margin-bottom: 18px;">
+        Test your mastery of <strong>Unit 1 (Questions 1–5)</strong> and <strong>Unit 2 (Questions 6–10)</strong>! Select one answer for each question and click <strong>Check My Score</strong>.
+      </p>
+
+      <form id="quiz-form"></form>
+
+      <div class="quiz-actions">
+        <button class="btn-submit-quiz" type="button" onclick="gradeQuiz()">🐧 Check My Score</button>
+        <button class="btn-reset-quiz" type="button" onclick="resetQuiz()">🔄 Reset Quiz</button>
+      </div>
+
+      <div id="score-banner" class="score-banner"></div>
+    </section>
+  </main>
+
+  <footer>
+    Built with ❄️ Snow Pingu Energy for <span>Bahasa Inggris Wajib</span> · Class X.4 · Student: <span>Gendhis Kanaya Prameswari</span>
+  </footer>
+
+  <div id="noot-toast">🐧 NOOT NOOT! Keep up the great English study!</div>
+
+  <script>
+    // 1. Snowfall Canvas Animation
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let snowActive = true;
+    let snowflakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function createSnowflakes() {
+      snowflakes = [];
+      const count = Math.min(90, Math.floor(window.innerWidth / 14));
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 4.2 + 1.8,
+          d: Math.random() * 1.2 + 0.4,
+          drift: Math.random() * 1 - 0.5
+        });
+      }
+    }
+    createSnowflakes();
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowActive) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.strokeStyle = "rgba(20, 23, 31, 0.14)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let f of snowflakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        for (let f of snowflakes) {
+          f.y += f.d;
+          f.x += f.drift;
+          if (f.y > canvas.height) {
+            f.y = -6;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    function toggleSnow() {
+      snowActive = !snowActive;
+      const btn = document.getElementById("snow-toggle");
+      if (snowActive) {
+        btn.textContent = "❄️ Snow: ON";
+        btn.classList.remove("off");
+      } else {
+        btn.textContent = "☀️ Snow: OFF";
+        btn.classList.add("off");
+      }
+    }
+
+    // 2. Pingu Easter Egg Toast + Web Audio Noot
+    function triggerNoot() {
+      const toast = document.getElementById("noot-toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(340, audioCtx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.2);
+      } catch (e) {}
+    }
+
+    // 3. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // 4. RPG Slides Data & Controls
+    const slideData = {
+      u1: [
+        {
+          title: "1. Talking About the Future",
+          body: "Use <strong>going to</strong> for firm intentions (<em>"I'm going to study harder this term"</em>), <strong>Present Continuous</strong> for fixed plans (<em>"I'm meeting my tutor at 4 PM"</em>), and <strong>will</strong> for spontaneous promises (<em>"I'll help you revise!"</em>)."
+        },
+        {
+          title: "2. Complaining Politely & Clearly",
+          body: "Useful expressions: <em>"I'm not very happy about..."</em>, <em>"It really bothers me when..."</em>, <em>"Could you please stop...?"</em>. Keep your tone calm while explaining the problem."
+        },
+        {
+          title: "3. Developing Speaking: Talking About Worrying",
+          body: "Expressing concern: <em>"I'm really worried about my final exams."</em> Reassuring someone: <em>"Try not to panic—take it one step at a time, and everything will work out."</em>"
+        },
+        {
+          title: "4. Role Play: Complaining to a Relative",
+          body: "<strong>Pingu:</strong> "Auntie, I love visiting, but it's hard to finish my homework when the TV is super loud."<br><strong>Relative:</strong> "Oh, I'm sorry! I didn't realize—I'll turn the volume down right away.""
+        }
+      ],
+      u2: [
+        {
+          title: "1. Setting the Scene in the Past",
+          body: "Begin stories with <strong>Past Continuous</strong> to paint the atmosphere: <em>"Snow was falling heavily across the valley, and icy winds were howling outside the cabin."</em>"
+        },
+        {
+          title: "2. Sequencing Dramatic Events",
+          body: "Combine <strong>Past Perfect</strong> and <strong>Past Simple</strong> to show what happened first: <em>"After the explorers had secured their tents, the midnight blizzard struck."</em>"
+        },
+        {
+          title: "3. Comparing Past & Present Life",
+          body: "Use <strong>used to</strong> and <strong>would</strong> to contrast tough historical routines with modern comfort: <em>"People didn't use to have central heating, so they would gather near the hearth."</em>"
+        }
+      ]
+    };
+
+    const slideIndex = { u1: 0, u2: 0 };
+
+    function renderSlide(unit) {
+      const idx = slideIndex[unit];
+      const list = slideData[unit];
+      document.getElementById(`${unit}-slide-counter`).textContent = `Slide ${idx + 1} of ${list.length}`;
+      document.getElementById(`${unit}-slide-content`).innerHTML = `
+        <h4>${list[idx].title}</h4>
+        <p>${list[idx].body}</p>
+      `;
+    }
+
+    function changeSlide(unit, delta) {
+      const len = slideData[unit].length;
+      slideIndex[unit] = (slideIndex[unit] + delta + len) % len;
+      renderSlide(unit);
+    }
+
+    renderSlide("u1");
+    renderSlide("u2");
+
+    // 5. Grammar Tabs Switcher
+    function openTab(evt, panelId) {
+      const parent = evt.target.closest(".card-panel");
+      parent.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      parent.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      evt.target.classList.add("active");
+      document.getElementById(panelId).classList.add("active");
+    }
+
+    // 6. Vocabulary Flip Cards Data (15 per Unit = 30 Total)
+    const unit1Vocab = [
+      { cat: "Making Changes", word: "give up", meaning: "To stop doing a habit or activity.", ex: "Pingu decided to give up staying up late on school nights." },
+      { cat: "Making Changes", word: "take up", meaning: "To start a new hobby, sport, or activity.", ex: "Gendhis wants to take up digital illustration this year." },
+      { cat: "Making Changes", word: "break a habit", meaning: "To stop doing something unhealthy or unhelpful regularly.", ex: "It takes patience to break a habit of procrastinating." },
+      { cat: "Making Changes", word: "make a resolution", meaning: "To make a firm decision to improve yourself.", ex: "Many students make a resolution to read one book a month." },
+      { cat: "Making Changes", word: "struggle with", meaning: "To find something difficult to do or manage.", ex: "He used to struggle with public speaking before practicing." },
+      { cat: "Life Plans", word: "get a degree", meaning: "To complete university studies and earn a qualification.", ex: "She plans to get a degree in environmental engineering." },
+      { cat: "Life Plans", word: "travel the world", meaning: "To visit many different countries and cultures.", ex: "After saving money, they hope to travel the world." },
+      { cat: "Life Plans", word: "settle down", meaning: "To start living a stable, quiet life in one place.", ex: "After years of expeditions, the explorer decided to settle down." },
+      { cat: "Life Plans", word: "start a career", meaning: "To begin working in a chosen profession.", ex: "He is excited to start a career in marine biology." },
+      { cat: "Life Plans", word: "leave home", meaning: "To move out of your parents' house to live independently.", ex: "Many young adults leave home when they attend university." },
+      { cat: "WordWise: up", word: "what's up?", meaning: "Informal greeting asking 'What is happening?' or 'What is wrong?'", ex: "You look worried—hey, what's up?" },
+      { cat: "WordWise: up", word: "up to", meaning: "Doing something (often secret or busy), or capable of.", ex: "What are Pingu and Robby up to in the snow fort?" },
+      { cat: "WordWise: up", word: "cheer up", meaning: "To become happier or make someone feel happier.", ex: "Hot cocoa always helps Pingu cheer up after a cold day." },
+      { cat: "WordWise: up", word: "make up your mind", meaning: "To finally make a decision after thinking.", ex: "You need to make up your mind about which club to join." },
+      { cat: "WordWise: up", word: "end up", meaning: "To finally reach a place or situation unexpectedly.", ex: "We took a wrong turn and ended up at the penguin ice rink!" }
+    ];
+
+    const unit2Vocab = [
+      { cat: "Descriptive Verbs", word: "flee (fled)", meaning: "To run away quickly from danger or hardship.", ex: "Villagers had to flee when the avalanche approached." },
+      { cat: "Descriptive Verbs", word: "scream", meaning: "To cry out loudly in fear, pain, or excitement.", ex: "The hikers began to scream for help during the whiteout." },
+      { cat: "Descriptive Verbs", word: "smash", meaning: "To break violently into many pieces.", ex: "Heavy hailstones threatened to smash the greenhouse glass." },
+      { cat: "Descriptive Verbs", word: "rage", meaning: "To continue with great force or anger (storms, fires).", ex: "The polar blizzard continued to rage throughout the night." },
+      { cat: "Descriptive Verbs", word: "dive", meaning: "To jump or plunge headfirst into water or snow.", ex: "Emperor penguins dive deep beneath the ice to catch fish." },
+      { cat: "Descriptive Verbs", word: "demolish", meaning: "To completely destroy or tear down a building.", ex: "Workers had to demolish the unsafe old wooden pier." },
+      { cat: "Descriptive Verbs", word: "grab", meaning: "To take hold of something suddenly and firmly.", ex: "Pingu managed to grab his red scarf before the wind blew it away." },
+      { cat: "Descriptive Verbs", word: "strike (struck)", meaning: "To hit suddenly or occur unexpectedly (disaster/idea).", ex: "An earthquake struck the coastal town early in the morning." },
+      { cat: "Time Periods", word: "in the Middle Ages", meaning: "European historical period roughly from 500 to 1500 AD.", ex: "Stone castles were built for protection in the Middle Ages." },
+      { cat: "Time Periods", word: "the Victorian era", meaning: "The period of Queen Victoria's reign (1837–1901).", ex: "Steam trains transformed travel during the Victorian era." },
+      { cat: "Time Periods", word: "in the 19th century", meaning: "The years from 1801 to 1900.", ex: "Many polar expeditions took place in the 19th century." },
+      { cat: "Time Periods", word: "a decade ago", meaning: "Ten years before the present time.", ex: "Our town looked completely different a decade ago." },
+      { cat: "Time Periods", word: "ancient times", meaning: "Very distant past before modern recorded history.", ex: "People in ancient times navigated using the stars." },
+      { cat: "Time Periods", word: "nowadays", meaning: "At the present time, in contrast with the past.", ex: "Nowadays, weather satellites warn us days before a storm." },
+      { cat: "Time Periods", word: "in the old days", meaning: "During an earlier period in history or someone's youth.", ex: "In the old days, families used oil lamps instead of LED bulbs." }
+    ];
+
+    function renderVocab(list, containerId, isUnit2) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = list.map(item => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front ${isUnit2 ? 'unit2-front' : ''}">
+              <span class="card-cat">${item.cat}</span>
+              <div class="flip-word">${item.word}</div>
+              <div class="flip-hint">✨ Tap to reveal meaning</div>
+            </div>
+            <div class="flip-back">
+              <div class="flip-meaning">${item.meaning}</div>
+              <div class="flip-example">“${item.ex}”</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderVocab(unit1Vocab, "u1-vocab-grid", false);
+    renderVocab(unit2Vocab, "u2-vocab-grid", true);
+
+    // 7. Interactive Practice Quiz (5 Unit 1 + 5 Unit 2 = 10 Questions)
+    const quizQuestions = [
+      {
+        unit: 1,
+        q: "1. Look at those thick grey clouds in the sky! It ________ snow very soon.",
+        options: ["will", "is going to", "snows", "was going to"],
+        answer: 1,
+        explain: "Use 'is going to' for predictions based on visible present evidence."
+      },
+      {
+        unit: 1,
+        q: "2. The morning shuttle bus to the ski resort ________ at 6:45 AM sharp every day.",
+        options: ["is leaving", "will leave", "leaves", "going to leave"],
+        answer: 2,
+        explain: "Use Present Simple ('leaves') for fixed timetables and schedules."
+      },
+      {
+        unit: 1,
+        q: "3. Which WordWise phrase means 'to finally make a decision after thinking'?",
+        options: ["cheer up", "end up", "make up your mind", "what's up"],
+        answer: 2,
+        explain: "'Make up your mind' means to decide."
+      },
+      {
+        unit: 1,
+        q: "4. 'My backpack is super heavy!' — 'Don't worry, I ________ carry it for you.'",
+        options: ["will", "am going to", "carry", "am carrying"],
+        answer: 0,
+        explain: "Use 'will' for spontaneous offers made at the moment of speaking."
+      },
+      {
+        unit: 1,
+        q: "5. Gendhis wants to ________ playing the violin as her new creative hobby this semester.",
+        options: ["give up", "take up", "end up", "break up"],
+        answer: 1,
+        explain: "'Take up' means to start a new hobby or activity."
+      },
+      {
+        unit: 2,
+        q: "6. By the time the rescue helicopter arrived, the climbers ________ an emergency snow cave.",
+        options: ["build", "were building", "had built", "used to build"],
+        answer: 2,
+        explain: "Use Past Perfect ('had built') for an action completed before another past event."
+      },
+      {
+        unit: 2,
+        q: "7. Which sentence correctly uses 'used to' for a past state that is no longer true?",
+        options: [
+          "There would be a wooden bridge here in 1910.",
+          "There used to be a wooden bridge here in 1910.",
+          "There use to be a wooden bridge here in 1910.",
+          "There was used to be a wooden bridge here."
+        ],
+        answer: 1,
+        explain: "'Used to' works with both action and stative verbs ('be'), whereas 'would' cannot describe past states."
+      },
+      {
+        unit: 2,
+        q: "8. While the sailors ________ the frozen deck, a sudden wave hit the ship.",
+        options: ["cleared", "had cleared", "were clearing", "use to clear"],
+        answer: 2,
+        explain: "Use Past Continuous ('were clearing') for an ongoing background action interrupted by a Past Simple event."
+      },
+      {
+        unit: 2,
+        q: "9. Which descriptive verb means 'to run away quickly from danger'?",
+        options: ["flee", "dive", "smash", "grab"],
+        answer: 0,
+        explain: "'Flee' (past: fled) means to escape or run away from danger."
+      },
+      {
+        unit: 2,
+        q: "10. ________ families use coal lamps before electricity reached the mountain villages?",
+        options: ["Did / used to", "Did / use to", "Would / used to", "Were / use to"],
+        answer: 1,
+        explain: "In questions with 'Did', use the base form 'use to' (Did + S + use to + V1?)."
+      }
+    ];
+
+    function renderQuiz() {
+      const form = document.getElementById("quiz-form");
+      form.innerHTML = quizQuestions.map((item, idx) => `
+        <div class="quiz-item" id="q-box-${idx}">
+          <div class="quiz-q">
+            <span class="quiz-unit-tag ${item.unit === 2 ? 'u2' : ''}">Unit ${item.unit}</span>
+            ${item.q}
+          </div>
+          <div class="quiz-options">
+            ${item.options.map((opt, oIdx) => `
+              <label class="quiz-option" id="opt-${idx}-${oIdx}">
+                <input type="radio" name="q${idx}" value="${oIdx}" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="quiz-feedback" id="fb-${idx}"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function gradeQuiz() {
+      let score = 0;
+      quizQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        const fb = document.getElementById(`fb-${idx}`);
+        item.options.forEach((_, oIdx) => {
+          const label = document.getElementById(`opt-${idx}-${oIdx}`);
+          label.classList.remove("correct", "wrong");
+        });
+
+        fb.style.display = "block";
+        if (!selected) {
+          fb.style.color = "#C12734";
+          fb.textContent = `⚠️ Not answered yet! Correct answer: "${item.options[item.answer]}" — ${item.explain}`;
+          document.getElementById(`opt-${idx}-${item.answer}`).classList.add("correct");
+          return;
+        }
+
+        const chosen = parseInt(selected.value, 10);
+        if (chosen === item.answer) {
+          score++;
+          document.getElementById(`opt-${idx}-${chosen}`).classList.add("correct");
+          fb.style.color = "#15803D";
+          fb.textContent = `✅ Noot Noot! Correct! ${item.explain}`;
+        } else {
+          document.getElementById(`opt-${idx}-${chosen}`).classList.add("wrong");
+          document.getElementById(`opt-${idx}-${item.answer}`).classList.add("correct");
+          fb.style.color = "#C12734";
+          fb.textContent = `❌ Not quite! Correct answer: "${item.options[item.answer]}" — ${item.explain}`;
+        }
+      });
+
+      const banner = document.getElementById("score-banner");
+      banner.style.display = "block";
+      banner.innerHTML = `🐧 Final Score: ${score} / ${quizQuestions.length} (${score * 10}%) — ${
+        score >= 8 ? "Outstanding Arctic Champion!" : score >= 5 ? "Great effort! Review the highlighted cards and try again!" : "Keep practicing with Pingu—you've got this!"
+      }`;
+      banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetQuiz() {
+      document.getElementById("quiz-form").reset();
+      document.getElementById("score-banner").style.display = "none";
+      quizQuestions.forEach((item, idx) => {
+        const fb = document.getElementById(`fb-${idx}`);
+        fb.style.display = "none";
+        item.options.forEach((_, oIdx) => {
+          document.getElementById(`opt-${idx}-${oIdx}`).classList.remove("correct", "wrong");
+        });
+      });
+    }
+
+    // 8. Download Standalone index.html
+    function downloadHTML() {
+      const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
